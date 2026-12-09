@@ -13,12 +13,12 @@ Que cualquier persona pueda pedir un producto en lenguaje natural y reciba una r
 | Funcionalidad | Estado |
 | --- | --- |
 | Bot de Telegram que recibe mensajes de texto | Listo |
-| Notas de voz | En desarrollo |
+| Notas de voz | Fuera del alcance de esta versión |
 | Agente que pregunta lo que falta y recuerda la conversación (memoria por chat) | Listo |
 | Agente que busca el producto en Google Shopping México (SerpAPI) | Listo |
 | Agente que compara opciones y recomienda la mejor (precio, tienda, calificación) | Listo |
-| Agente de soporte con RAG sobre preguntas frecuentes (Supabase + pgvector) | En pruebas |
-| Registro de cada recomendación en Supabase, sin datos personales | En pruebas |
+| Agente de soporte con RAG sobre preguntas frecuentes (Supabase + pgvector) | Listo |
+| Registro de cada recomendación en Supabase, sin datos personales | Listo |
 
 > Actualizar esta tabla conforme se termine cada funcionalidad. Solo se marca como lista lo que esté en el repositorio.
 
