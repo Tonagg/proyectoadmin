@@ -58,3 +58,9 @@ create table if not exists consultas (
 );
 
 create index if not exists consultas_creada_en_idx on consultas (creada_en);
+
+-- 4. Seguridad: Row Level Security
+--    Sin políticas, nadie con la clave pública (anon) puede leer ni escribir.
+--    n8n se conecta con la service_role key, que no está sujeta a RLS.
+alter table documents enable row level security;
+alter table consultas enable row level security;
