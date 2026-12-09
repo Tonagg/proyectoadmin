@@ -8,5 +8,9 @@ Antes de subirlo, revisar que el JSON no tenga tokens ni API keys. n8n guarda la
 
 | Archivo | Qué hace |
 | --- | --- |
-| `01_bot_principal.json` | Recibe mensajes de Telegram, transcribe voz y manda la petición al agente de compras |
+| `01_bot_principal.json` | Recibe mensajes de Telegram, el agente busca en Google Shopping con SerpAPI, compara y responde la mejor opción |
 | `02_ingesta_faq.json` | Carga `docs/faq_soporte.md` en Supabase como embeddings para el RAG |
+
+## Importar un flujo
+
+En n8n: **Create Workflow** → menú de tres puntos → **Import from File** → elegir el JSON. Después abrir cada nodo con aviso rojo y seleccionar o crear su credencial.

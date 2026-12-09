@@ -25,7 +25,7 @@ Que cualquier persona pueda pedir un producto en lenguaje natural y reciba una r
 ```
 Usuario (Telegram) ──► n8n
                         ├─ Transcripción de voz
-                        ├─ Agente de compras (LLM) ──► API de búsqueda de productos
+                        ├─ Agente de compras (LLM) ──► SerpAPI (Google Shopping)
                         ├─ Agente de soporte (RAG) ──► Supabase (pgvector)
                         └─ Registro de consultas  ──► Supabase (PostgreSQL)
 ```
@@ -38,7 +38,7 @@ Usuario (Telegram) ──► n8n
 | Telegram Bot API | Interfaz de chat con el usuario | Gratuito |
 | Gemini (Google AI Studio) | Modelo de lenguaje y embeddings | Capa gratuita |
 | Supabase | PostgreSQL + pgvector para RAG y registro | Capa gratuita |
-| API de productos (por definir) | Búsqueda de productos y precios | Por confirmar |
+| SerpAPI (Google Shopping México) | Búsqueda de productos, precios y tiendas | Plan gratuito |
 | GitHub | Control de versiones | Gratuito |
 
 ## Estructura del repositorio
@@ -54,11 +54,11 @@ Usuario (Telegram) ──► n8n
 
 ## Requisitos previos
 
-- Cuenta de n8n (self-hosted con Docker o n8n Cloud)
+- Docker (para correr n8n de forma local y gratuita)
 - Bot de Telegram creado con [@BotFather](https://t.me/BotFather)
 - Proyecto en [Supabase](https://supabase.com)
 - API key de Google AI Studio (Gemini)
-- API key del servicio de búsqueda de productos
+- API key de [SerpAPI](https://serpapi.com) (plan gratuito)
 
 ## Instalación y ejecución
 
@@ -73,8 +73,16 @@ Usuario (Telegram) ──► n8n
    ```
 3. Crear la base de datos: en Supabase, abrir **SQL Editor** y ejecutar `database/schema.sql`.
 4. Cargar la base de conocimiento del agente de soporte (`docs/faq_soporte.md`) en la tabla `documents` con el flujo de ingesta.
-5. En n8n, importar los flujos de `workflows/` (**Import from File**) y configurar las credenciales de Telegram, Gemini, Supabase y la API de productos.
-6. Activar el flujo principal y escribirle al bot en Telegram.
+5. Levantar n8n:
+   ```bash
+   docker volume create n8n_data
+   docker run -it --rm --name n8n -p 5678:5678 \
+     -v n8n_data:/home/node/.n8n \
+     docker.n8n.io/n8nio/n8n start --tunnel
+   ```
+   y abrir `http://localhost:5678`.
+6. En n8n, importar los flujos de `workflows/` (**Import from File**) y configurar las credenciales de Telegram, Gemini, Supabase y SerpAPI.
+7. Activar el flujo principal y escribirle al bot en Telegram.
 
 > Completar estos pasos con detalles concretos cuando los flujos estén terminados.
 
