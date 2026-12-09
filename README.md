@@ -1,0 +1,92 @@
+# Compra Clara
+
+Asistente de compras con inteligencia artificial que busca productos en internet, los compara y recomienda la mejor opción. Está pensado sobre todo para adultos mayores, personas con discapacidad y familiares que compran por ellos, y se usa desde un chat de Telegram, escribiendo o con notas de voz.
+
+Proyecto final de **Administración de Empresas de Software**, grupo 7132, Facultad de Ciencias, UNAM. Semestre 2027-1.
+
+## Objetivo
+
+Que cualquier persona pueda pedir un producto en lenguaje natural y reciba una recomendación clara: dónde conviene comprarlo, el precio final con envío y qué tan confiable es el vendedor, sin tener que comparar página por página.
+
+## Funcionalidades
+
+| Funcionalidad | Estado |
+| --- | --- |
+| Bot de Telegram que recibe texto y notas de voz | En desarrollo |
+| Agente que busca el producto en tiendas en línea | En desarrollo |
+| Agente que compara opciones y recomienda la mejor (precio con envío, reputación) | En desarrollo |
+| Agente de soporte con RAG sobre preguntas frecuentes | En desarrollo |
+| Registro de consultas en base de datos | En desarrollo |
+
+> Actualizar esta tabla conforme se termine cada funcionalidad. Solo se marca como lista lo que esté en el repositorio.
+
+## Arquitectura
+
+```
+Usuario (Telegram) ──► n8n
+                        ├─ Transcripción de voz
+                        ├─ Agente de compras (LLM) ──► API de búsqueda de productos
+                        ├─ Agente de soporte (RAG) ──► Supabase (pgvector)
+                        └─ Registro de consultas  ──► Supabase (PostgreSQL)
+```
+
+## Tecnologías
+
+| Herramienta | Uso | Costo |
+| --- | --- | --- |
+| n8n | Orquestación de los agentes y flujos | Gratuito (self-hosted) / prueba en la nube |
+| Telegram Bot API | Interfaz de chat con el usuario | Gratuito |
+| Gemini (Google AI Studio) | Modelo de lenguaje y embeddings | Capa gratuita |
+| Supabase | PostgreSQL + pgvector para RAG y registro | Capa gratuita |
+| API de productos (por definir) | Búsqueda de productos y precios | Por confirmar |
+| GitHub | Control de versiones | Gratuito |
+
+## Estructura del repositorio
+
+```
+.
+├── workflows/     Flujos de n8n exportados en JSON (sin credenciales)
+├── database/      Scripts SQL para crear la base de datos en Supabase
+├── prompts/       Instrucciones de sistema de cada agente
+├── docs/          Documentación, base de conocimiento del RAG y evidencias
+└── .env.example   Variables de entorno necesarias (sin valores reales)
+```
+
+## Requisitos previos
+
+- Cuenta de n8n (self-hosted con Docker o n8n Cloud)
+- Bot de Telegram creado con [@BotFather](https://t.me/BotFather)
+- Proyecto en [Supabase](https://supabase.com)
+- API key de Google AI Studio (Gemini)
+- API key del servicio de búsqueda de productos
+
+## Instalación y ejecución
+
+1. Clonar el repositorio:
+   ```bash
+   git clone https://github.com/Tonagg/proyectoadmin.git
+   cd proyectoadmin
+   ```
+2. Copiar las variables de entorno y llenarlas con valores propios:
+   ```bash
+   cp .env.example .env
+   ```
+3. Crear la base de datos: en Supabase, abrir **SQL Editor** y ejecutar `database/schema.sql`.
+4. Cargar la base de conocimiento del agente de soporte (`docs/faq_soporte.md`) en la tabla `documents` con el flujo de ingesta.
+5. En n8n, importar los flujos de `workflows/` (**Import from File**) y configurar las credenciales de Telegram, Gemini, Supabase y la API de productos.
+6. Activar el flujo principal y escribirle al bot en Telegram.
+
+> Completar estos pasos con detalles concretos cuando los flujos estén terminados.
+
+## Equipo
+
+| Integrante | Responsabilidades |
+| --- | --- |
+| Avila Barba Erick Yahir | Por definir |
+| Galvan Cordoba Uriel Federico | Por definir |
+| González Gutiérrez Antonio Tonatiuh | Por definir |
+| Bello Valenzo Sergio Abelardo | Por definir |
+
+## Evidencias
+
+Capturas del funcionamiento y enlace al video demostrativo: *por agregar*.
