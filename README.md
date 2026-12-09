@@ -1,5 +1,7 @@
 # Compra Clara
 
+> **Equipo:** lo que falta para la entrega y quién lo hace está en [`PENDIENTES.md`](PENDIENTES.md).
+
 Asistente de compras con inteligencia artificial que busca productos en internet, los compara y recomienda la mejor opción. Está pensado sobre todo para adultos mayores, personas con discapacidad y familiares que compran por ellos, y se usa desde un chat de Telegram, escribiendo o con notas de voz.
 
 Proyecto final de **Administración de Empresas de Software**, grupo 7132, Facultad de Ciencias, UNAM. Semestre 2027-1.
