@@ -97,6 +97,10 @@ Usuario (Telegram) ──► n8n
 | González Gutiérrez Antonio Tonatiuh | Por definir |
 | Bello Valenzo Sergio Abelardo | Por definir |
 
+## Documentación
+
+El documento del proyecto, con plan, requerimientos, recursos y diagramas UML, está en [`docs/Documentacion_proyecto.pdf`](docs/Documentacion_proyecto.pdf). Los diagramas también se pueden ver directo en [`docs/`](docs/README.md).
+
 ## Evidencias
 
 Capturas del funcionamiento y enlace al video demostrativo: *por agregar*.
