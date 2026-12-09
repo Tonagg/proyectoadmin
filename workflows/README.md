@@ -8,8 +8,8 @@ Antes de subirlo, revisar que el JSON no tenga tokens ni API keys. n8n guarda la
 
 | Archivo | Qué hace |
 | --- | --- |
-| `01_bot_principal.json` | Recibe mensajes de Telegram, el agente busca en Google Shopping con SerpAPI, compara y responde la mejor opción |
-| `02_ingesta_faq.json` | Carga `docs/faq_soporte.md` en Supabase como embeddings para el RAG |
+| `01_bot_principal.json` | Bot de Telegram. El agente busca en Google Shopping con SerpAPI, compara y recomienda; responde dudas con RAG (`soporte_compra_clara`) y registra cada recomendación en Supabase (`registrar_consulta`) |
+| `02_ingesta_faq.json` | Se ejecuta una vez. Carga las preguntas frecuentes en Supabase como embeddings de Gemini para el RAG. Si cambia `docs/faq_soporte.md`, hay que actualizar el nodo *Preguntas frecuentes* y volver a correrlo |
 
 ## Importar un flujo
 

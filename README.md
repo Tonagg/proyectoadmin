@@ -17,8 +17,8 @@ Que cualquier persona pueda pedir un producto en lenguaje natural y reciba una r
 | Agente que pregunta lo que falta y recuerda la conversación (memoria por chat) | Listo |
 | Agente que busca el producto en Google Shopping México (SerpAPI) | Listo |
 | Agente que compara opciones y recomienda la mejor (precio, tienda, calificación) | Listo |
-| Agente de soporte con RAG sobre preguntas frecuentes | En desarrollo |
-| Registro de consultas en base de datos | En desarrollo |
+| Agente de soporte con RAG sobre preguntas frecuentes (Supabase + pgvector) | En pruebas |
+| Registro de cada recomendación en Supabase, sin datos personales | En pruebas |
 
 > Actualizar esta tabla conforme se termine cada funcionalidad. Solo se marca como lista lo que esté en el repositorio.
 
@@ -74,7 +74,7 @@ Usuario (Telegram) ──► n8n
    cp .env.example .env
    ```
 3. Crear la base de datos: en Supabase, abrir **SQL Editor** y ejecutar `database/schema.sql`.
-4. Cargar la base de conocimiento del agente de soporte (`docs/faq_soporte.md`) en la tabla `documents` con el flujo de ingesta.
+4. Cargar la base de conocimiento del agente de soporte: importar `workflows/02_ingesta_faq.json` en n8n y ejecutarlo una vez. Guarda `docs/faq_soporte.md` en la tabla `documents` como embeddings.
 5. Levantar n8n:
    ```bash
    docker volume create n8n_data

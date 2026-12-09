@@ -5,17 +5,21 @@
 create extension if not exists vector;
 
 -- 2. Base de conocimiento del agente de soporte
---    768 dimensiones = embeddings de Gemini (text-embedding-004).
-create table if not exists documents (
+--    3072 dimensiones = embeddings de Gemini (gemini-embedding-001).
+--    Si se cambia el modelo de embeddings, hay que cambiar este número.
+drop function if exists match_documents;
+drop table if exists documents;
+
+create table documents (
   id bigserial primary key,
   content text,
   metadata jsonb,
-  embedding vector(768)
+  embedding vector(3072)
 );
 
 -- Función que usa el nodo "Supabase Vector Store" de n8n para buscar
 create or replace function match_documents (
-  query_embedding vector(768),
+  query_embedding vector(3072),
   match_count int default null,
   filter jsonb default '{}'
 ) returns table (

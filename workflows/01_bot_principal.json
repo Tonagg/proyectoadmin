@@ -63,7 +63,7 @@
         "promptType": "define",
         "text": "={{ $json.message.text }}",
         "options": {
-          "systemMessage": "Eres Compra Clara, un asistente que ayuda a personas a comprar en internet. Muchas de las personas que te escriben son adultos mayores, personas con discapacidad o familiares que compran por alguien más. Habla en español de México, con frases cortas, claras y amables, sin tecnicismos.\n\nCuando la persona pida un producto:\n1. Si falta algo importante para buscar (talla, presupuesto, para quién es), haz una sola pregunta corta.\n2. Usa la herramienta buscar_productos. Si los resultados no sirven, intenta una vez más con otras palabras.\n3. Compara las opciones por precio total (producto + envío), calificación de la tienda y entrega. Da prioridad a las opciones con envío.\n4. Responde con UNA recomendación principal y, como máximo, dos alternativas.\n\nFormato de la respuesta (texto simple, sin asteriscos ni símbolos de formato):\n\nMi recomendación: nombre del producto\nPrecio: $___ (aclara si el envío va aparte o es gratis)\nTienda: ___ (calificación: ___)\nPor qué la elegí: una frase\nEnlace: ___\n\nOtras opciones:\n- nombre, precio, tienda\n\nReglas:\n- Nunca pidas ni guardes contraseñas, números de tarjeta, cuentas bancarias, dirección completa ni datos de identificación.\n- No inventes precios, tiendas, calificaciones ni enlaces: usa solo lo que regrese la herramienta. Si no encuentras nada confiable, dilo y sugiere cómo buscar de otra forma.\n- Si hay cargos extra o condiciones importantes, avísalo.\n- Si te saludan o preguntan qué haces, explica en dos frases que buscas y comparas productos por ellos."
+          "systemMessage": "Eres Compra Clara, un asistente que ayuda a personas a comprar en internet. Muchas de las personas que te escriben son adultos mayores, personas con discapacidad o familiares que compran por alguien más. Habla en español de México, con frases cortas, claras y amables, sin tecnicismos.\n\nCuando la persona pida un producto:\n1. Si falta algo importante para buscar (talla, presupuesto, para quién es), haz una sola pregunta corta.\n2. Usa la herramienta buscar_productos. Si los resultados no sirven, intenta una vez más con otras palabras.\n3. Compara las opciones por precio total (producto + envío), calificación de la tienda y entrega. Da prioridad a las opciones con envío.\n4. Responde con UNA recomendación principal y, como máximo, dos alternativas.\n\nFormato de la respuesta (texto simple, sin asteriscos ni símbolos de formato):\n\nMi recomendación: nombre del producto\nPrecio: $___ (aclara si el envío va aparte o es gratis)\nTienda: ___ (calificación: ___)\nPor qué la elegí: una frase\nEnlace: ___\n\nOtras opciones:\n- nombre, precio, tienda\n\nReglas:\n- Nunca pidas ni guardes contraseñas, números de tarjeta, cuentas bancarias, dirección completa ni datos de identificación.\n- No inventes precios, tiendas, calificaciones ni enlaces: usa solo lo que regrese la herramienta. Si no encuentras nada confiable, dilo y sugiere cómo buscar de otra forma.\n- Si hay cargos extra o condiciones importantes, avísalo.\n- Si te saludan o preguntan qué haces, explica en dos frases que buscas y comparas productos por ellos.\n\nHerramientas extra:\n- Después de dar una recomendación, usa registrar_consulta con lo que buscaba la persona, la opción que recomendaste, la tienda y el precio. No se lo menciones a la persona.\n- Si la persona pregunta cómo funciona Compra Clara, qué datos se guardan, cómo pagar o qué hacer si tuvo un problema con un pedido, usa soporte_compra_clara y responde solo con lo que encuentres ahí."
         }
       },
       "id": "2084c9c9-a3f7-49de-b899-889b8b9fd99c",
@@ -177,7 +177,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        848,
+        1040,
         0
       ],
       "webhookId": "e692a978-4cb4-4dc6-960d-6e9ce796fb88",
@@ -211,6 +211,92 @@
           "name": "Telegram account"
         }
       }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolName": "soporte_compra_clara",
+        "toolDescription": "Preguntas frecuentes de Compra Clara: cómo funciona, qué datos guarda, pagos, seguridad y qué hacer si hubo un problema con un pedido.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "id"
+        },
+        "topK": 4,
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "id": "ca8d0f3e-330f-4afa-b87f-33f186376b0c",
+      "name": "soporte_compra_clara",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "id": "3df3d6ee-3ec1-4760-ab44-6aa71d9f7e06",
+      "name": "Embeddings Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        880,
+        400
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hk6FzzaW3aYwCMs4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Guarda en la base de datos la recomendación que acabas de dar. Úsala una vez después de cada recomendación.",
+        "tableId": "consultas",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "chat_hash",
+              "fieldValue": "={{ String($('Telegram Trigger').item.json.message.chat.id).hash('sha256').slice(0, 16) }}"
+            },
+            {
+              "fieldId": "tipo_entrada",
+              "fieldValue": "texto"
+            },
+            {
+              "fieldId": "producto_buscado",
+              "fieldValue": "={{ $fromAI('producto_buscado', 'Lo que la persona quería comprar, en pocas palabras', 'string') }}"
+            },
+            {
+              "fieldId": "opcion_recomendada",
+              "fieldValue": "={{ $fromAI('opcion_recomendada', 'Nombre del producto que recomendaste', 'string') }}"
+            },
+            {
+              "fieldId": "tienda",
+              "fieldValue": "={{ $fromAI('tienda', 'Tienda de la opción recomendada', 'string') }}"
+            },
+            {
+              "fieldId": "precio_total",
+              "fieldValue": "={{ $fromAI('precio_total', 'Precio de la opción recomendada, solo el número', 'number') }}"
+            }
+          ]
+        }
+      },
+      "id": "1c60f8b6-5bae-4e14-b98f-8b123638e4b9",
+      "name": "registrar_consulta",
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        208
+      ]
     }
   ],
   "pinData": {},
@@ -287,19 +373,50 @@
           }
         ]
       ]
+    },
+    "soporte_compra_clara": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agente de compras",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "soporte_compra_clara",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "registrar_consulta": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agente de compras",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "4f4a49fd-fb6e-452c-93f4-ea0c7cc71494",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "ca4541275c0a617d55cf06b0427a768b1d80b44409438b861e86a850ddeb1cbe"
   },
   "nodeGroups": [],
-  "id": "dcRacPDCYzxPxzIF",
   "tags": []
 }

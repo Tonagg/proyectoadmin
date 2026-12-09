@@ -1,0 +1,180 @@
+{
+  "name": "Compra Clara - Carga de preguntas frecuentes",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "60d89f4e-0471-49a7-9d06-57f0f0fafbf5",
+      "name": "Ejecutar carga",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b28ce719-350c-426f-a601-29e1229e997c",
+              "name": "texto",
+              "value": "# Preguntas frecuentes de Compra Clara\n\nBase de conocimiento del agente de soporte. Este documento se carga en Supabase como embeddings y el agente responde a partir de él.\n\n## ¿Qué es Compra Clara?\n\nEs un asistente en Telegram que busca el producto que necesitas en tiendas en línea, compara precios, envío y reputación del vendedor, y te dice cuál conviene más. Puedes escribirle o mandarle una nota de voz.\n\n## ¿Compra Clara vende productos?\n\nNo. Compra Clara no vende ni cobra por los productos. Solo te recomienda dónde comprar y te da el enlace a la tienda. La compra la haces tú directamente en la tienda.\n\n## ¿Cuánto cuesta usar Compra Clara?\n\nDurante la etapa de prueba es gratuito.\n\n## ¿Cómo le pido algo?\n\nEscríbele o mándale una nota de voz diciendo qué necesitas, por ejemplo: \"busco una rodillera talla mediana\" o \"quiero café en grano de un kilo\". Si te falta algún dato, el asistente te hará una pregunta corta.\n\n## ¿Qué datos míos guarda?\n\nSolo guarda el producto que buscaste y la recomendación que te dio, para mejorar el servicio. No guarda tu nombre, tu número de teléfono, tu dirección ni datos de pago. Tu chat se identifica con un código cifrado, no con tu cuenta.\n\n## ¿Me va a pedir mi tarjeta o mis contraseñas?\n\nNunca. Compra Clara no pide contraseñas, números de tarjeta, cuentas bancarias ni documentos de identidad. Si alguien te los pide en nombre de Compra Clara, no los compartas.\n\n## ¿Cómo sé si una tienda es confiable?\n\nEn cada recomendación aparece la reputación del vendedor. Compra Clara da prioridad a vendedores con buena calificación y muchas ventas.\n\n## ¿El precio que me da es el precio final?\n\nEl asistente muestra el precio del producto más el envío cuando la tienda lo informa. Antes de pagar, revisa el total en la página de la tienda, porque los precios pueden cambiar.\n\n## Me llegó un producto equivocado o con un cargo extra, ¿qué hago?\n\nCompra Clara no maneja los pedidos, así que el reclamo se hace con la tienda donde compraste. Entra a tu compra en la página de la tienda y busca la opción de devolución o ayuda. Si quieres, el asistente te explica los pasos generales.\n\n## ¿Puedo pedirle cosas para otra persona?\n\nSí. Muchas personas usan Compra Clara para buscar cosas para un familiar. Solo dile para quién es y qué necesita.\n\n## ¿Funciona con tiendas físicas?\n\nPor ahora busca en tiendas en línea. Mostrar tiendas físicas cercanas con ubicación y horario es una mejora planeada.\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "632a4d83-ef60-4620-843f-2e0d6a89e255",
+      "name": "Preguntas frecuentes",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "id"
+        },
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "id": "6d0b455f-75ad-45c1-94b5-23eb22d8e8a2",
+      "name": "Guardar en Supabase",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.1,
+      "position": [
+        460,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "id": "507eaa74-6ba6-40e3-b81f-a3cc69ee30d3",
+      "name": "Embeddings Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        380,
+        220
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hk6FzzaW3aYwCMs4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.texto }}",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "fuente",
+                "value": "faq_soporte"
+              }
+            ]
+          }
+        }
+      },
+      "id": "247f27dc-1a46-410c-a5b9-f288c2ca1a19",
+      "name": "Cargador de documentos",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        560,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 600,
+        "chunkOverlap": 50,
+        "options": {}
+      },
+      "id": "48a13d64-7605-4829-b6c0-1c0bd0f93f22",
+      "name": "Divisor de texto",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        660,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Ejecutar carga": {
+      "main": [
+        [
+          {
+            "node": "Preguntas frecuentes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preguntas frecuentes": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Guardar en Supabase",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cargador de documentos": {
+      "ai_document": [
+        [
+          {
+            "node": "Guardar en Supabase",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Divisor de texto": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Cargador de documentos",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
