@@ -12,9 +12,11 @@ Que cualquier persona pueda pedir un producto en lenguaje natural y reciba una r
 
 | Funcionalidad | Estado |
 | --- | --- |
-| Bot de Telegram que recibe texto y notas de voz | En desarrollo |
-| Agente que busca el producto en tiendas en línea | En desarrollo |
-| Agente que compara opciones y recomienda la mejor (precio con envío, reputación) | En desarrollo |
+| Bot de Telegram que recibe mensajes de texto | Listo |
+| Notas de voz | En desarrollo |
+| Agente que pregunta lo que falta y recuerda la conversación (memoria por chat) | Listo |
+| Agente que busca el producto en Google Shopping México (SerpAPI) | Listo |
+| Agente que compara opciones y recomienda la mejor (precio, tienda, calificación) | Listo |
 | Agente de soporte con RAG sobre preguntas frecuentes | En desarrollo |
 | Registro de consultas en base de datos | En desarrollo |
 
