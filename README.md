@@ -105,4 +105,20 @@ El documento del proyecto, con plan, requerimientos, recursos y diagramas UML, e
 
 ## Evidencias
 
-Capturas del funcionamiento y enlace al video demostrativo: *por agregar*.
+**Video demostrativo (3 min):** [`docs/video/Compra_Clara_demo.mp4`](docs/video/Compra_Clara_demo.mp4). Muestra el problema, una compra completa en Telegram, dos preguntas de soporte, el flujo de n8n y las tablas de Supabase.
+
+Capturas del funcionamiento en [`docs/evidencias/`](docs/evidencias/):
+
+| Recomendación | Soporte: datos | Soporte: pedido |
+| --- | --- | --- |
+| ![Recomendación](docs/evidencias/01_recomendacion.png) | ![Soporte datos](docs/evidencias/02_soporte_datos.png) | ![Soporte pedido](docs/evidencias/03_soporte_pedido.png) |
+
+Ejecución exitosa en n8n:
+
+![Ejecución n8n](docs/evidencias/04_ejecucion_n8n.png)
+
+Tablas en Supabase (`consultas` guarda un hash del chat, no datos personales; `documents` tiene las preguntas frecuentes con sus embeddings):
+
+![Supabase consultas](docs/evidencias/05_supabase_consultas.png)
+
+![Supabase documents](docs/evidencias/06_supabase_documents.png)

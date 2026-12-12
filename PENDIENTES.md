@@ -5,12 +5,12 @@ El sistema ya funciona y la documentación está casi lista. Lo que falta, por p
 ## Erick: entrevistas E06 a E10 y el video
 
 - [x] Entrevistas E06 a E10 entregadas y capturadas en el expediente.
-- [ ] **Video de máximo 5 minutos, el jueves:** qué problema resuelve Compra Clara, demo en Telegram (pedir un producto, preguntarle una duda) y mostrar la tabla de Supabase. Antonio prende el bot para grabarlo.
+- [x] **Video de máximo 5 minutos** (listo en `docs/video/`): qué problema resuelve Compra Clara, demo en Telegram (pedir un producto, preguntarle una duda) y mostrar la tabla de Supabase. Antonio prende el bot para grabarlo.
 
 ## Uriel: entrevistas E11 a E15 y capturas del bot
 
 - [x] Entrevistas E11 a E15 entregadas y capturadas en el expediente.
-- [ ] Capturas del bot para el README: una recomendación completa, una respuesta de soporte (por ejemplo "¿guardan mis datos?") y la tabla `consultas` de Supabase con filas. Subirlas a `docs/evidencias/`.
+- [x] Capturas del bot para el README: una recomendación completa, una respuesta de soporte (por ejemplo "¿guardan mis datos?") y la tabla `consultas` de Supabase con filas. Subirlas a `docs/evidencias/`.
 
 ## Sergio: entrevistas E16 a E20 y revisión de la documentación
 
@@ -21,7 +21,7 @@ El sistema ya funciona y la documentación está casi lista. Lo que falta, por p
 ## Antonio: integración y entrega
 
 - [ ] Pasar las entrevistas nuevas al expediente y a la base de datos, y actualizar gráficas y conclusiones.
-- [ ] Mantener n8n y el túnel prendidos para la grabación y la revisión.
+- [x] Mantener n8n y el túnel prendidos para la grabación.
 - [ ] Cerrar la documentación (horas y conclusiones) y subir el PDF final.
 - [ ] Viernes: etiqueta `v1.0-final` en el repo, exportar el expediente a PDF y la base a XLSX, y entregar.
 
