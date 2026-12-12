@@ -167,9 +167,10 @@
     {
       "parameters": {
         "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
-        "text": "={{ $json.output }}",
+        "text": "={{ $json.output.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
         "additionalFields": {
-          "appendAttribution": false
+          "appendAttribution": false,
+          "parse_mode": "HTML"
         }
       },
       "id": "dd5c5ef9-c477-406f-93e7-297da9858eff",
@@ -417,12 +418,12 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "11ac2f7b-6c56-4310-bc87-5a7dbdbef37b",
+  "versionId": "18021302-1efe-4a9a-8511-b21a42bd8d0b",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "ca4541275c0a617d55cf06b0427a768b1d80b44409438b861e86a850ddeb1cbe"
