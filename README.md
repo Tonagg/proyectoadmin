@@ -1,7 +1,5 @@
 # Compra Clara
 
-> **Equipo:** lo que falta para la entrega y quién lo hace está en [`PENDIENTES.md`](PENDIENTES.md).
-
 Asistente de compras con inteligencia artificial que busca productos en internet, los compara y recomienda la mejor opción. Está pensado sobre todo para adultos mayores, personas con discapacidad y familiares que compran por ellos, y se usa escribiendo en un chat de Telegram.
 
 Proyecto final de **Administración de Empresas de Software**, grupo 7132, Facultad de Ciencias, UNAM. Semestre 2027-1.
@@ -77,27 +75,32 @@ Usuario (Telegram) ──► n8n
    ```
 3. Crear la base de datos: en Supabase, abrir **SQL Editor** y ejecutar `database/schema.sql`.
 4. Cargar la base de conocimiento del agente de soporte: importar `workflows/02_ingesta_faq.json` en n8n y ejecutarlo una vez. Guarda `docs/faq_soporte.md` en la tabla `documents` como embeddings.
-5. Levantar n8n:
+5. Levantar n8n con un túnel HTTPS (Telegram solo manda mensajes a webhooks con HTTPS). En una terminal:
+   ```bash
+   cloudflared tunnel --url http://localhost:5678
+   ```
+   Copiar la dirección `https://...trycloudflare.com` que imprime y, en otra terminal:
    ```bash
    docker volume create n8n_data
-   docker run -it --rm --name n8n -p 5678:5678 \
+   docker run -d --name n8n -p 5678:5678 \
+     -e WEBHOOK_URL=https://TU-DIRECCION.trycloudflare.com/ \
+     -e N8N_PROXY_HOPS=1 \
      -v n8n_data:/home/node/.n8n \
-     docker.n8n.io/n8nio/n8n start --tunnel
+     docker.n8n.io/n8nio/n8n
    ```
-   y abrir `http://localhost:5678`.
+   y abrir `http://localhost:5678`. El túnel rápido cambia de dirección cada vez que se reinicia: si pasa, hay que volver a crear el contenedor con la dirección nueva y volver a publicar el flujo para que Telegram registre el webhook.
 6. En n8n, importar los flujos de `workflows/` (**Import from File**) y configurar las credenciales de Telegram, Gemini, Supabase y SerpAPI.
 7. Activar el flujo principal y escribirle al bot en Telegram.
 
-> Completar estos pasos con detalles concretos cuando los flujos estén terminados.
 
 ## Equipo
 
 | Integrante | Responsabilidades |
 | --- | --- |
-| Avila Barba Erick Yahir | Por definir |
-| Galvan Cordoba Uriel Federico | Por definir |
-| González Gutiérrez Antonio Tonatiuh | Por definir |
-| Bello Valenzo Sergio Abelardo | Por definir |
+| Avila Barba Erick Yahir | Investigación, desarrollo, pruebas y documentación |
+| Bello Valenzo Sergio Abelardo | Investigación, desarrollo, pruebas y documentación |
+| Galvan Cordoba Uriel Federico | Investigación, desarrollo, pruebas y documentación |
+| González Gutiérrez Antonio Tonatiuh | Investigación, desarrollo, pruebas y documentación |
 
 ## Documentación
 
